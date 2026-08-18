@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIT-Network · Edit - Web - Studio Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF7F1; --champagne:#E6D6B8; --gold:#B8935A; --gold-dark:#9c7a44;
+  --dark:#2B2420; --ink:#3d332c; --white:#ffffff; --border:#EAE1D0;
+  --panel:#FFFFFF; --rail:#22201d; --rail-ink:#cfc6ba; --danger:#c0564f;
+  --radius:14px; --radius-sm:9px; --shadow:0 10px 30px rgba(43,36,32,.10);
+  --shadow-sm:0 2px 10px rgba(43,36,32,.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif; overflow:hidden;
+}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+button{font-family:inherit;cursor:pointer}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#ddd0b3;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+.app{display:flex;flex-direction:column;height:100vh}
+
+/* ===== HEADER ===== */
+header.topbar{
+  height:58px; flex:0 0 auto; display:flex; align-items:center; justify-content:space-between;
+  padding:0 18px; background:var(--white); border-bottom:1px solid var(--border); z-index:30;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--gold),#7c5c33);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Great Vibes',cursive;font-size:20px}
+.brand .name{font-weight:700;font-size:15.5px;letter-spacing:.2px}
+.brand .name small{display:block;font-weight:500;font-size:10.5px;color:#9a8f7e;letter-spacing:1.5px;text-transform:uppercase}
+.top-actions{display:flex;align-items:center;gap:10px}
+.aspect-group{display:flex;background:var(--cream);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+.aspect-group button{border:none;background:transparent;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#8a7f6e}
+.aspect-group button.active{background:var(--dark);color:#fff}
+.btn{border:1px solid var(--border);background:#fff;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;transition:.15s}
+.btn:hover{border-color:var(--gold);color:var(--gold-dark)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#8f6c3a);border:none;color:#fff;box-shadow:var(--shadow-sm)}
+.btn-gold:hover{filter:brightness(1.06);color:#fff}
+.btn-ghost{border:none;background:transparent;color:#8a7f6e}
+
+/* ===== WORKSPACE ===== */
+.workspace{flex:1 1 auto;display:flex;min-height:0}
+.rail{
+  width:76px;flex:0 0 auto;background:var(--rail);display:flex;flex-direction:column;align-items:center;
+  padding:14px 0;gap:4px;overflow-y:auto;
+}
+.rail button{
+  width:58px;background:none;border:none;color:var(--rail-ink);border-radius:12px;padding:9px 4px 7px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;font-weight:500;transition:.15s;
+}
+.rail button svg{width:19px;height:19px}
+.rail button:hover{background:#33302a;color:#fff}
+.rail button.active{background:linear-gradient(135deg,var(--gold),#8f6c3a);color:#fff}
+
+.panel{
+  width:288px;flex:0 0 auto;background:var(--panel);border-right:1px solid var(--border);
+  overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;
+}
+.panel h3{margin:0;font-size:14.5px;color:var(--dark)}
+.panel .hint{font-size:11.5px;color:#9a8f7e;line-height:1.5;margin:-8px 0 2px}
+.panel label{font-size:12px;font-weight:600;color:#6b6155;display:block;margin-bottom:5px}
+.panel input[type=text],.panel input[type=number],.panel textarea,.panel select{
+  width:100%;border:1px solid var(--border);border-radius:9px;padding:8px 10px;font-size:13px;font-family:inherit;background:#fff;color:var(--ink);
+}
+.panel textarea{resize:vertical;min-height:56px}
+.field{margin-bottom:2px}
+.dropzone{
+  border:1.5px dashed var(--champagne);border-radius:var(--radius-sm);padding:18px 10px;text-align:center;
+  font-size:12.5px;color:#a3906a;background:#fffdf8;transition:.15s;cursor:pointer;
+}
+.dropzone:hover{border-color:var(--gold);background:#fff8ec}
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.media-item{
+  position:relative;border-radius:10px;overflow:hidden;background:#efe8d8;aspect-ratio:1/1;cursor:grab;
+  border:1px solid var(--border);
+}
+.media-item img,.media-item video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.media-item .badge{position:absolute;top:5px;left:5px;background:rgba(0,0,0,.55);color:#fff;font-size:9px;padding:2px 6px;border-radius:6px}
+.media-item .add{
+  position:absolute;bottom:5px;right:5px;width:24px;height:24px;border-radius:50%;background:var(--gold);
+  color:#fff;border:none;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);
+}
+.media-item .rm{position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:none;font-size:11px;line-height:1}
+.tmpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tmpl-card{border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:#111;position:relative;aspect-ratio:3/4;transition:.15s}
+.tmpl-card.active{border-color:var(--gold)}
+.tmpl-card .sw{position:absolute;inset:0}
+.tmpl-card .lbl{position:absolute;bottom:0;left:0;right:0;padding:7px 8px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);color:#fff;font-size:11px;font-weight:600}
+.swatch-row{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{width:52px;padding:6px 4px;border-radius:10px;border:1.5px solid var(--border);text-align:center;font-size:10.5px;background:#fff;color:#6b6155}
+.swatch .prev{height:34px;border-radius:6px;margin-bottom:4px;background:#ccc}
+.swatch.active{border-color:var(--gold);color:var(--gold-dark);background:#fff8ec}
+.list-btn{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:12.5px;background:#fff}
+.list-btn.active{border-color:var(--gold);background:#fff8ec;color:var(--gold-dark);font-weight:600}
+.sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sticker-grid button{font-size:22px;border:1px solid var(--border);border-radius:10px;background:#fff;padding:8px 0}
+.sticker-grid button:hover{border-color:var(--gold);background:#fff8ec}
+.range-row{display:flex;align-items:center;gap:8px}
+.range-row input[type=range]{flex:1}
+.range-row span{font-size:11px;color:#8a7f6e;width:34px;text-align:right}
+.color-row{display:flex;gap:8px;align-items:center}
+.color-row input[type=color]{width:38px;height:32px;border:1px solid var(--border);border-radius:8px;padding:0;background:none}
+.small-note{font-size:11px;color:#a99}
+.divider{height:1px;background:var(--border);margin:2px 0}
+.ai-box{background:linear-gradient(135deg,#fff8ec,#fff);border:1px solid var(--champagne);border-radius:12px;padding:12px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:11.5px;background:#fff;color:#6b6155}
+.chip.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.credit-tag{position:fixed;bottom:6px;right:12px;font-size:10px;color:#a99b82;opacity:.85;z-index:60;pointer-events:none;background:rgba(255,255,255,.7);padding:2px 8px;border-radius:6px}
+
+/* ===== CANVAS AREA ===== */
+.stage{flex:1 1 auto;display:flex;flex-direction:column;min-width:0;background:#EFE9DC;position:relative}
+.stage-toolbar{
+  height:44px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:0 14px;border-bottom:1px solid var(--border);background:#fff;font-size:12px;color:#7a7060;
+}
+.stage-toolbar .grp{display:flex;align-items:center;gap:6px}
+.icn-btn{width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:transparent;display:flex;align-items:center;justify-content:center;color:#7a7060}
+.icn-btn:hover{background:var(--cream)}
+.icn-btn.active{background:var(--dark);color:#fff}
+.icn-btn svg{width:15px;height:15px}
+.canvas-wrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:20px;position:relative}
+.canvas-shell{position:relative;box-shadow:0 20px 50px rgba(0,0,0,.22);background:#000;border-radius:4px;overflow:hidden}
+#stageCanvas{display:block;max-width:100%;max-height:100%}
+#overlayCanvas{position:absolute;inset:0;pointer-events:none}
+.export-overlay{
+  position:absolute;inset:0;background:rgba(20,16,12,.82);color:#fff;display:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:50;
+}
+.export-overlay.show{display:flex}
+.export-bar{width:280px;height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.export-bar > div{height:100%;background:linear-gradient(90deg,var(--gold),#f0d9a8);width:0%;transition:.1s}
+
+.player-bar{flex:0 0 auto;background:#fff;border-top:1px solid var(--border);padding:9px 16px;display:flex;align-items:center;gap:12px}
+.play-btn{width:34px;height:34px;border-radius:50%;background:var(--dark);color:#fff;border:none;display:flex;align-items:center;justify-content:center}
+.play-btn svg{width:14px;height:14px}
+.time-lbl{font-size:12px;color:#6b6155;font-variant-numeric:tabular-nums;white-space:nowrap}
+#seekBar{flex:1}
+
+/* ===== TIMELINE ===== */
+.timeline-wrap{flex:0 0 auto;height:230px;background:#fff;border-top:1px solid var(--border);display:flex;flex-direction:column}
+.tl-head{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--border)}
+.tl-head .grp{display:flex;align-items:center;gap:10px}
+.tl-body{flex:1;display:flex;overflow:hidden}
+.tl-labels{width:96px;flex:0 0 auto;border-right:1px solid var(--border);display:flex;flex-direction:column;background:#FAF8F3}
+.tl-label{height:46px;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:11px;font-weight:600;color:#7a7060;border-bottom:1px solid var(--border)}
+.tl-label svg{width:13px;height:13px}
+.tl-tracks{flex:1;overflow:auto;position:relative}
+.tl-ruler{height:20px;position:relative;border-bottom:1px solid var(--border);background:#FAF8F3;min-width:100%}
+.tl-ruler span{position:absolute;top:3px;font-size:9.5px;color:#a99b82;transform:translateX(-50%)}
+.tl-track{height:46px;position:relative;border-bottom:1px solid var(--border);background:repeating-linear-gradient(90deg,#fff,#fff 1px)}
+.tl-playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--gold-dark);z-index:10;pointer-events:none}
+.tl-playhead:before{content:"";position:absolute;top:-1px;left:-5px;width:12px;height:12px;background:var(--gold-dark);border-radius:3px 3px 3px 0;transform:rotate(45deg)}
+.clip{
+  position:absolute;top:5px;bottom:5px;border-radius:8px;overflow:hidden;cursor:grab;border:2px solid transparent;
+  background:#d9cba5;display:flex;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.15)
+}
+.clip.selected{border-color:var(--gold-dark)}
+.clip .thumb{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.85}
+.clip .lbl{position:relative;z-index:2;font-size:10px;font-weight:700;color:#3a2f22;background:rgba(255,255,255,.75);padding:2px 6px;margin:0 4px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip.text-clip{background:#e7d9f5}
+.clip.music-clip{background:#c9e6d8}
+.clip .trim{position:absolute;top:0;bottom:0;width:8px;cursor:ew-resize;z-index:3}
+.clip .trim.l{left:0}.clip .trim.r{right:0}
+.zoom-ctl{display:flex;align-items:center;gap:6px}
+.zoom-ctl input{width:80px}
+
+/* ===== PROPERTIES (floating) ===== */
+.prop-panel{
+  position:absolute;top:52px;right:16px;width:260px;background:#fff;border:1px solid var(--border);
+  border-radius:12px;box-shadow:var(--shadow);padding:14px;z-index:40;display:none;gap:10px;flex-direction:column;
+}
+.prop-panel.show{display:flex}
+.prop-panel h4{margin:0;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.prop-panel .close{border:none;background:none;font-size:14px;color:#a99;cursor:pointer}
+.prop-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prop-row .btn{padding:5px 8px;font-size:11px}
+.danger-btn{color:var(--danger);border-color:#eccfcb}
+.danger-btn:hover{background:#fdf1f0;border-color:var(--danger)}
+
+/* hidden inputs */
+.hidden{display:none !important}
+@media (max-width:1000px){ .panel{width:240px} .rail{width:66px} }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">W</div>
+      <div class="name">ZIT-Network <small>EDIT · WEB · STUDIO VIDEO</small></div>
+    </div>
+    <div class="top-actions">
+      <div class="aspect-group" id="aspectGroup">
+        <button data-aspect="16:9" class="active">16:9</button>
+        <button data-aspect="9:16">9:16</button>
+        <button data-aspect="1:1">1:1</button>
+        <button data-aspect="4:5">4:5</button>
+      </div>
+      <button class="btn" id="btnHelp">Hướng dẫn</button>
+      <button class="btn btn-gold" id="btnExport">⭳ Xuất video</button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <div class="workspace">
+    <!-- ICON RAIL -->
+    <nav class="rail" id="rail"></nav>
+
+    <!-- TOOL PANEL -->
+    <aside class="panel" id="panel"></aside>
+
+    <!-- STAGE -->
+    <section class="stage">
+      <div class="stage-toolbar">
+        <div class="grp">
+          <span id="resLbl">1920×1080</span>
+        </div>
+        <div class="grp">
+          <button class="icn-btn" id="btnGrid" title="Lưới bố cục"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
+          <button class="icn-btn" id="btnSafe" title="Vùng an toàn (màn hình LED)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1" stroke-dasharray="2 2"/></svg></button>
+          <button class="icn-btn" id="btnZoomOut" title="Thu nhỏ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></button>
+          <button class="icn-btn" id="btnZoomIn" title="Phóng to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+          <button class="icn-btn" id="btnFullscreen" title="Toàn màn hình"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="canvas-shell" id="canvasShell">
+          <canvas id="stageCanvas" width="1920" height="1080"></canvas>
+          <canvas id="overlayCanvas" width="1920" height="1080"></canvas>
+          <div class="export-overlay" id="exportOverlay">
+            <div class="serif" style="font-size:17px">Đang xuất video…</div>
+            <div class="export-bar"><div id="exportProgress"></div></div>
+            <div id="exportPct" style="font-size:12px;color:#e9d9b8">0%</div>
+          </div>
+        </div>
+        <div class="prop-panel" id="propPanel"></div>
+      </div>
+      <div class="player-bar">
+        <button class="play-btn" id="btnPlay"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+        <span class="time-lbl" id="timeLbl">00:00 / 00:00</span>
+        <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
+        <label class="small-note" style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="loopChk">Lặp lại</label>
+      </div>
+    </section>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline-wrap">
+    <div class="tl-head">
+      <div class="grp">
+        <strong style="font-size:12.5px">Timeline</strong>
+        <span class="small-note" id="tlDuration">Tổng thời lượng: 0:00</span>
+      </div>
+      <div class="grp zoom-ctl">
+        <span style="font-size:11px;color:#9a8f7e">Zoom</span>
+        <input type="range" id="tlZoom" min="20" max="160" value="60">
+      </div>
+    </div>
+    <div class="tl-body">
+      <div class="tl-labels">
+        <div class="tl-label" style="border-top:none">&nbsp;</div>
+        <div class="tl-label">🎬 Video/Ảnh</div>
+        <div class="tl-label">🔤 Chữ</div>
+        <div class="tl-label">🎵 Nhạc nền</div>
+      </div>
+      <div class="tl-tracks" id="tlTracks">
+        <div class="tl-ruler" id="tlRuler"></div>
+        <div class="tl-track" id="trackClips" data-track="clips"></div>
+        <div class="tl-track" id="trackText" data-track="text"></div>
+        <div class="tl-track" id="trackMusic" data-track="music"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- hidden file inputs -->
+<input type="file" id="fileImages" accept="image/*" multiple class="hidden">
+<input type="file" id="fileVideos" accept="video/*" multiple class="hidden">
+<input type="file" id="fileMusic" accept="audio/*" multiple class="hidden">
+<input type="file" id="fileLogo" accept="image/*" class="hidden">
+
+<div class="credit-tag">ZIT-Network · Thực hiện: Đoàn Hữu Vinh · huuvinhit98@gmail.com</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================= CONSTANTS ============================= */
+const ASPECTS = {
+  '16:9':{w:1920,h:1080,label:'16:9 · Sân khấu / LED / TV'},
+  '9:16':{w:1080,h:1920,label:'9:16 · Story / Reels / TikTok'},
+  '1:1' :{w:1080,h:1080,label:'1:1 · Vuông (Instagram)'},
+  '4:5' :{w:1080,h:1350,label:'4:5 · Instagram Feed'}
+};
+const TRANSITION_DUR = 0.7;
+const PX_PER_SEC = 60;
+const FILTERS = [
+  {id:'none',name:'Gốc',css:''},
+  {id:'warm',name:'Ấm áp',css:'sepia(.22) saturate(1.3) brightness(1.05) contrast(1.05)'},
+  {id:'soft',name:'Mềm mại',css:'brightness(1.08) contrast(.92) saturate(1.08)'},
+  {id:'bw',name:'Đen trắng',css:'grayscale(1) contrast(1.1)'},
+  {id:'vintage',name:'Cổ điển',css:'sepia(.4) contrast(.9) brightness(.96) saturate(.8)'},
+  {id:'cinematic',name:'Điện ảnh',css:'contrast(1.15) saturate(.85) brightness(.95)'},
+  {id:'fade',name:'Phai nhẹ',css:'contrast(.85) brightness(1.1) saturate(.7)'},
+  {id:'glow',name:'Rực rỡ',css:'saturate(1.4) brightness(1.1) contrast(1.05)'}
+];
+const TRANSITIONS = [
+  {id:'fade',name:'Hòa tan (Fade)'},
+  {id:'slide',name:'Trượt ngang (Slide)'},
+  {id:'zoom',name:'Phóng to (Zoom)'},
+  {id:'wipe',name:'Quét (Wipe)'},
+  {id:'circle',name:'Vòng tròn (Circle)'},
+  {id:'blurfade',name:'Mờ chuyển (Blur Fade)'},
+  {id:'spin',name:'Xoay nhẹ (Spin)'},
+  {id:'pushup',name:'Đẩy dọc (Push Up)'}
+];
+const TEMPLATES = [
+  {id:'elegant-gold',name:'Elegant Gold',filter:'warm',transition:'fade',font:"'Playfair Display',serif",accent:'#B8935A',bg:'#241d16',grad:['#3a2c19','#8f6c3a']},
+  {id:'romantic-blush',name:'Romantic Blush',filter:'soft',transition:'slide',font:"'Cormorant Garamond',serif",accent:'#E7B8B0',bg:'#fff5f2',grad:['#f3d3ca','#e7a99c']},
+  {id:'modern-mono',name:'Modern Mono',filter:'bw',transition:'wipe',font:"'Inter',sans-serif",accent:'#e9e9e9',bg:'#0a0a0a',grad:['#3a3a3a','#000']},
+  {id:'vintage-film',name:'Vintage Film',filter:'vintage',transition:'fade',font:"'Cormorant Garamond',serif",accent:'#c9a877',bg:'#1e1a16',grad:['#5c4a30','#241d16']},
+  {id:'cinematic-night',name:'Cinematic Night',filter:'cinematic',transition:'zoom',font:"'Playfair Display',serif",accent:'#c9a66b',bg:'#0b0b0f',grad:['#2b2b3a','#0b0b0f']},
+  {id:'garden-fresh',name:'Garden Fresh',filter:'glow',transition:'slide',font:"'Cormorant Garamond',serif",accent:'#9caf88',bg:'#f6f7ee',grad:['#d9e4c3','#9caf88']}
+];
+const STICKERS = ['💍','💐','🕊️','❤️','✨','👰','🤵','🎉','🥂','🌸','🎊','💌'];
+const FONTS = ["'Playfair Display',serif","'Cormorant Garamond',serif","'Great Vibes',cursive","'Inter',sans-serif"];
+
+/* ============================= STATE ============================= */
+let state = {
+  aspect:'16:9', quality:'medium',
+  showGrid:false, showSafe:false, previewZoom:1, tlZoom:1,
+  library:{images:[],videos:[],music:[],logo:null},
+  timeline:{clips:[],texts:[],music:[]},
+  template:null,
+  background:{mode:'blur',color:'#111111'},
+  logoSettings:{corner:'bottom-right',size:14,opacity:90,show:false},
+  selected:{type:null,id:null},
+  playhead:0, totalDuration:0, playing:false, exporting:false,
+  activeTool:'media'
+};
+let mediaPool = {}; // id -> HTMLImageElement/HTMLVideoElement
+let audioPool = {}; // clipId -> {el,source,gain}
+let audioCtx=null, streamDest=null;
+let lastTs=0, rafId=null;
+
+function uid(){ return 'id'+Math.random().toString(36).slice(2,10); }
+function fmtTime(s){ s=Math.max(0,s||0); const m=Math.floor(s/60); const ss=Math.floor(s%60); return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0'); }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+/* ============================= DOM REFS ============================= */
+const $ = sel=>document.querySelector(sel);
+const rail = $('#rail');
+const panel = $('#panel');
+const propPanel = $('#propPanel');
+const canvas = $('#stageCanvas');
+const overlay = $('#overlayCanvas');
+const ctx = canvas.getContext('2d');
+const octx = overlay.getContext('2d');
+const canvasShell = $('#canvasShell');
+const seekBar = $('#seekBar');
+const timeLbl = $('#timeLbl');
+const trackClips = $('#trackClips');
+const trackText = $('#trackText');
+const trackMusic = $('#trackMusic');
+const tlRuler = $('#tlRuler');
+const tlDuration = $('#tlDuration');
+
+/* ============================= RAIL / TOOLS ============================= */
+const TOOLS = [
+  {id:'media',name:'Media',icon:'M4 5h16v14H4z M4 15l4-4 4 4 4-6 4 4'},
+  {id:'templates',name:'Mẫu',icon:'M4 4h7v7H4zM13 4h7v16h-7zM4 13h7v7H4z'},
+  {id:'text',name:'Chữ',icon:'M5 4h14M12 4v16M8 20h8'},
+  {id:'music',name:'Nhạc',icon:'M9 18V5l12-2v13 M9 18a3 3 0 11-6 0 3 3 0 016 0zM21 16a3 3 0 11-6 0 3 3 0 016 0z'},
+  {id:'effects',name:'Hiệu ứng',icon:'M12 2l1.6 4.9L18.5 8l-4.9 1.6L12 14.5l-1.6-4.9L5.5 8l4.9-1.1z'},
+  {id:'transitions',name:'Chuyển cảnh',icon:'M4 12h6M14 12h6M8 6l-4 6 4 6M16 6l4 6-4 6'},
+  {id:'filters',name:'Bộ lọc',icon:'M12 2a10 10 0 100 20 10 10 0 000-20zM12 2v20'},
+  {id:'stickers',name:'Sticker',icon:'M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16l-5.9 3.5L7.6 13l-5-4.4 6.6-.6z'},
+  {id:'background',name:'Nền',icon:'M4 4h16v16H4zM4 15l4-4 4 4 5-5 3 3'},
+  {id:'ai',name:'AI Tools',icon:'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8 M9 12a3 3 0 106 0 3 3 0 00-6 0z'},
+  {id:'brand',name:'Logo',icon:'M4 20l4-16h3l-2 8 6-8h3l-8 16h-3l2-8-6 8z'}
+];
+function svgIcon(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+d.split(' M').map((p,i)=>'<path d="'+(i===0?p:'M'+p)+'"/>').join('')+'</svg>'; }
+TOOLS.forEach(t=>{
+  const b=document.createElement('button');
+  b.dataset.tool=t.id;
+  b.innerHTML = svgIcon(t.icon)+'<span>'+t.name+'</span>';
+  b.onclick=()=>selectTool(t.id);
+  rail.appendChild(b);
+});
+function selectTool(id){
+  state.activeTool=id;
+  [...rail.children].forEach(b=>b.classList.toggle('active',b.dataset.tool===id));
+  renderPanel();
+}
+
+/* ============================= PANEL RENDER ============================= */
+function renderPanel(){
+  const t = state.activeTool;
+  if(t==='media') return renderMediaPanel();
+  if(t==='templates') return renderTemplatesPanel();
+  if(t==='text') return renderTextPanel();
+  if(t==='music') return renderMusicPanel();
+  if(t==='effects') return renderEffectsPanel();
+  if(t==='transitions') return renderTransitionsPanel();
+  if(t==='filters') return renderEffectsPanel('filters');
+  if(t==='stickers') return renderStickersPanel();
+  if(t==='background') return renderBackgroundPanel();
+  if(t==='ai') return renderAIPanel();
+  if(t==='brand') return renderBrandPanel();
+}
+
+function panelHTML(html){ panel.innerHTML = html; }
+
+/* --- MEDIA --- */
+function renderMediaPanel(){
+  panelHTML(`
+    <h3>Thư viện Media</h3>
+    <p class="hint">Tải ảnh cưới, video, nhạc để dùng cho video. Nhấn “+” để thêm vào timeline.</p>
+    <div class="dropzone" id="dzImages">📷 Tải ảnh cưới<br><span class="small-note">JPG, PNG…</span></div>
+    <div class="dropzone" id="dzVideos">🎬 Tải video cưới<br><span class="small-note">MP4, MOV…</span></div>
+    <div class="divider"></div>
+    <label>Ảnh (${state.library.images.length})</label>
+    <div class="media-grid" id="gridImages"></div>
+    <label>Video (${state.library.videos.length})</label>
+    <div class="media-grid" id="gridVideos"></div>
+  `);
+  $('#dzImages').onclick=()=>$('#fileImages').click();
+  $('#dzVideos').onclick=()=>$('#fileVideos').click();
+  const gi = $('#gridImages'), gv = $('#gridVideos');
+  state.library.images.forEach(m=>gi.appendChild(mediaItemEl(m)));
+  state.library.videos.forEach(m=>gv.appendChild(mediaItemEl(m)));
+}
+function mediaItemEl(m){
+  const d=document.createElement('div'); d.className='media-item';
+  const el = m.kind==='video' ? `<video src="${m.src}" muted preload="metadata"></video>` : `<img src="${m.src}">`;
+  d.innerHTML = el + `<span class="badge">${m.kind==='video'?'🎬':'🖼'}</span><button class="add" title="Thêm vào timeline">+</button><button class="rm" title="Xóa">×</button>`;
+  d.querySelector('.add').onclick=()=>{ addClipToTimeline(m); };
+  d.querySelector('.rm').onclick=(e)=>{ e.stopPropagation(); removeFromLibrary(m); };
+  return d;
+}
+function removeFromLibrary(m){
+  const arr = state.library[m.kind==='video'?'videos':'images'];
+  const i=arr.indexOf(m); if(i>-1) arr.splice(i,1);
+  renderPanel();
+}
+
+/* --- TEMPLATES --- */
+function renderTemplatesPanel(){
+  panelHTML(`
+    <h3>Mẫu Video Cưới</h3>
+    <p class="hint">Chọn mẫu để áp dụng bộ lọc, chuyển cảnh và font chữ đồng bộ cho toàn bộ video.</p>
+    <div class="tmpl-grid" id="tmplGrid"></div>
+    <div class="divider"></div>
+    <button class="btn" id="clearTmpl" style="width:100%;justify-content:center">Không dùng mẫu (tự chỉnh)</button>
+  `);
+  const grid = $('#tmplGrid');
+  TEMPLATES.forEach(tpl=>{
+    const c=document.createElement('div');
+    c.className='tmpl-card'+(state.template===tpl.id?' active':'');
+    c.innerHTML=`<div class="sw" style="background:linear-gradient(160deg,${tpl.grad[0]},${tpl.grad[1]})"></div><div class="lbl" style="font-family:${tpl.font}">${tpl.name}</div>`;
+    c.onclick=()=>applyTemplate(tpl);
+    grid.appendChild(c);
+  });
+  $('#clearTmpl').onclick=()=>{ state.template=null; renderPanel(); };
+}
+function applyTemplate(tpl){
+  state.template = tpl.id;
+  state.timeline.clips.forEach(c=>{ c.filter=tpl.filter; c.transition=tpl.transition; });
+  state.background.color = tpl.bg;
+  recalcTimeline(); renderTimeline(); renderPanel(); drawFrame(state.playhead);
+}
+
+/* --- TEXT --- */
+function renderTextPanel(){
+  const selRaw = getSelectedRaw();
+  const isTextSel = state.selected.type==='text' && !!selRaw;
+  panelHTML(`
+    <h3>Chữ & Tiêu đề</h3>
+    <div class="field"><label>Nội dung</label><textarea id="txtContent" placeholder="VD: Nguyễn Văn A & Trần Thị B">${isTextSel?selRaw.content:''}</textarea></div>
+    <div class="field"><label>Font chữ</label><select id="txtFont">${FONTS.map(f=>`<option value="${f}">${f.split(',')[0].replace(/'/g,'')}</option>`).join('')}</select></div>
+    <div class="field"><label>Màu chữ</label><div class="color-row"><input type="color" id="txtColor" value="#ffffff"><span class="small-note">Chọn màu chữ</span></div></div>
+    <div class="field"><label>Cỡ chữ</label><div class="range-row"><input type="range" id="txtSize" min="20" max="140" value="60"><span id="txtSizeVal">60</span></div></div>
+    <div class="field"><label>Hiệu ứng xuất hiện</label><select id="txtAnim"><option value="fade">Mờ dần (Fade)</option><option value="slideup">Trượt lên</option><option value="typewriter">Đánh máy</option><option value="zoom">Phóng to</option></select></div>
+    <div class="field"><label>Vị trí</label><select id="txtPos"><option value="center">Giữa</option><option value="top">Trên</option><option value="bottom">Dưới</option></select></div>
+    <div class="field"><label>Thời lượng hiển thị (giây)</label><input type="number" id="txtDur" value="3" min="1" max="20" step="0.5"></div>
+    <button class="btn btn-gold" id="btnAddText" style="width:100%;justify-content:center">${isTextSel?'Cập nhật chữ':'+ Thêm vào timeline'}</button>
+    <p class="hint">Mẹo: sau khi thêm, kéo khối chữ trên canvas để đổi vị trí, hoặc chọn khối trên timeline để chỉnh sửa.</p>
+  `);
+  if(isTextSel){
+    $('#txtFont').value=selRaw.font; $('#txtColor').value=selRaw.color; $('#txtSize').value=selRaw.size; $('#txtSizeVal').textContent=selRaw.size;
+    $('#txtAnim').value=selRaw.anim; $('#txtPos').value=selRaw.pos; $('#txtDur').value=selRaw.duration;
+  }
+  $('#txtSize').oninput=e=>$('#txtSizeVal').textContent=e.target.value;
+  $('#btnAddText').onclick=()=>{
+    const content=$('#txtContent').value.trim()||'Nhập chữ...';
+    const obj = isTextSel?selRaw:{id:uid(),kind:'text',start:state.playhead,x:0.5,y:0.5};
+    Object.assign(obj,{
+      content, font:$('#txtFont').value, color:$('#txtColor').value,
+      size:+$('#txtSize').value, anim:$('#txtAnim').value, pos:$('#txtPos').value,
+      duration:+$('#txtDur').value
+    });
+    if(!isTextSel) state.timeline.texts.push(obj);
+    recalcTimeline(); renderTimeline(); drawFrame(state.playhead); renderPanel();
+  };
+}
+
+/* --- MUSIC --- */
+function renderMusicPanel(){
+  panelHTML(`
+    <h3>Âm nhạc</h3>
+    <p class="hint">Thêm nhạc nền cho video cưới. Âm thanh gốc trong video sẽ được tắt, chỉ phát nhạc nền đã chọn.</p>
+    <div class="dropzone" id="dzMusic">🎵 Tải nhạc nền / âm thanh</div>
+    <div class="divider"></div>
+    <label>Thư viện nhạc (${state.library.music.length})</label>
+    <div id="musicLibList" style="display:flex;flex-direction:column;gap:6px"></div>
+  `);
+  $('#dzMusic').onclick=()=>$('#fileMusic').click();
+  const list=$('#musicLibList');
+  state.library.music.forEach(m=>{
+    const row=document.createElement('div'); row.className='list-btn';
+    row.innerHTML=`<span>🎵 ${m.name}</span><button class="btn" style="padding:4px 8px">+ Timeline</button>`;
+    row.querySelector('button').onclick=()=>addMusicToTimeline(m);
+    list.appendChild(row);
+  });
+}
+
+/* --- EFFECTS / FILTERS (shared UI, filters = swatch set) --- */
+function renderEffectsPanel(mode){
+  const selRaw = getSelectedRaw();
+  const isClipSel = state.selected.type==='clip' && !!selRaw;
+  const isFilters = mode==='filters';
+  panelHTML(`
+    <h3>${isFilters?'Bộ lọc màu':'Hiệu ứng & Bộ lọc'}</h3>
+    <p class="hint">${isClipSel ? 'Áp dụng cho khối đang chọn trên timeline.' : 'Chọn một khối video/ảnh trên timeline trước, hoặc chọn ở đây làm mặc định cho khối mới.'}</p>
+    <div class="swatch-row" id="filterSwatches"></div>
+    <div class="divider"></div>
+    <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="kenBurnsChk"> Hiệu ứng Ken Burns (lia/zoom ảnh chậm)</label>
+  `);
+  const row=$('#filterSwatches');
+  FILTERS.forEach(f=>{
+    const s=document.createElement('div');
+    const active = isClipSel ? selRaw.filter===f.id : state.defaultFilter===f.id;
+    s.className='swatch'+(active?' active':'');
+    s.innerHTML=`<div class="prev" style="filter:${f.css};background:linear-gradient(135deg,#e8c68a,#8f6c3a)"></div>${f.name}`;
+    s.onclick=()=>{
+      if(isClipSel){ selRaw.filter=f.id; } else { state.defaultFilter=f.id; }
+      drawFrame(state.playhead); renderPanel();
+    };
+    row.appendChild(s);
+  });
+  const kb=$('#kenBurnsChk');
+  kb.checked = isClipSel ? !!selRaw.kenBurns : true;
+  kb.disabled = !isClipSel;
+  kb.onchange=()=>{ if(isClipSel){ selRaw.kenBurns=kb.checked; drawFrame(state.playhead); } };
+}
+
+/* --- TRANSITIONS --- */
+function renderTransitionsPanel(){
+  const selRaw=getSelectedRaw();
+  const isClipSel = state.selected.type==='clip' && !!selRaw;
+  panelHTML(`
+    <h3>Chuyển cảnh</h3>
+    <p class="hint">Kiểu chuyển giữa khối đang chọn và khối kế tiếp. Không chọn khối nào = áp dụng mặc định cho khối mới.</p>
+    <button class="btn btn-gold" id="btnAITransQuick" style="width:100%;justify-content:center">🔀 AI tự động phối chuyển cảnh cho cả timeline</button>
+    <div class="divider"></div>
+    <div id="transList" style="display:flex;flex-direction:column;gap:8px"></div>
+  `);
+  $('#btnAITransQuick').onclick=aiAutoTransitions;
+  const list=$('#transList');
+  TRANSITIONS.forEach(tr=>{
+    const active = isClipSel ? selRaw.transition===tr.id : state.defaultTransition===tr.id;
+    const b=document.createElement('div'); b.className='list-btn'+(active?' active':'');
+    b.innerHTML=`<span>${tr.name}</span>${active?'✓':''}`;
+    b.onclick=()=>{ if(isClipSel){ selRaw.transition=tr.id; } else { state.defaultTransition=tr.id; } recalcTimeline(); drawFrame(state.playhead); renderPanel(); };
+    list.appendChild(b);
+  });
+}
+
+/* --- STICKERS --- */
+function renderStickersPanel(){
+  panelHTML(`
+    <h3>Sticker cưới</h3>
+    <p class="hint">Nhấn để thêm sticker vào giữa video (có thể kéo trên canvas để đổi vị trí).</p>
+    <div class="sticker-grid" id="stkGrid"></div>
+  `);
+  const g=$('#stkGrid');
+  STICKERS.forEach(s=>{
+    const b=document.createElement('button'); b.textContent=s;
+    b.onclick=()=>{
+      state.timeline.texts.push({id:uid(),kind:'text',isSticker:true,content:s,start:state.playhead,duration:2.5,size:80,color:'#fff',font:FONTS[0],anim:'zoom',pos:'center',x:0.5,y:0.5});
+      recalcTimeline(); renderTimeline(); drawFrame(state.playhead);
+    };
+    g.appendChild(b);
+  });
+}
+
+/* --- BACKGROUND --- */
+function renderBackgroundPanel(){
+  panelHTML(`
+    <h3>Nền khung hình</h3>
+    <p class="hint">Áp dụng khi ảnh/video không lấp đầy khung (VD ảnh dọc trong video ngang).</p>
+    <div class="chip-row" id="bgModeRow">
+      <div class="chip${state.background.mode==='blur'?' active':''}" data-m="blur">Làm mờ nền (đẹp nhất)</div>
+      <div class="chip${state.background.mode==='color'?' active':''}" data-m="color">Màu đơn sắc</div>
+      <div class="chip${state.background.mode==='black'?' active':''}" data-m="black">Đen thuần</div>
+    </div>
+    <div class="field" id="bgColorField" style="${state.background.mode!=='color'?'display:none':''}">
+      <label>Màu nền</label><div class="color-row"><input type="color" id="bgColor" value="${state.background.color}"></div>
+    </div>
+  `);
+  $('#bgModeRow').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    state.background.mode=c.dataset.m; renderPanel(); drawFrame(state.playhead);
+  });
+  const bc=$('#bgColor'); if(bc) bc.oninput=e=>{ state.background.color=e.target.value; drawFrame(state.playhead); };
+}
+
+/* --- AI TOOLS --- */
+function renderAIPanel(){
+  panelHTML(`
+    <h3>AI Tools</h3>
+    <div class="ai-box">
+      <strong style="font-size:13px">✨ Tự động dựng video cưới</strong>
+      <p class="hint" style="margin-top:6px">AI sẽ phân tích ảnh/video đã tải (màu sắc, thứ tự), tự sắp xếp timeline, thêm chuyển cảnh, hiệu ứng Ken Burns, tiêu đề và nhạc nền. Ảnh/video giữ nguyên màu gốc (không áp bộ lọc màu) — bạn có thể tự chọn bộ lọc màu riêng ở mục Bộ lọc nếu muốn.</p>
+      <div class="field"><label>Tên cô dâu & chú rể</label><input type="text" id="aiNames" placeholder="Minh Anh & Quốc Bảo"></div>
+      <div class="field"><label>Ngày cưới</label><input type="text" id="aiDate" placeholder="14.08.2026"></div>
+      <div class="field"><label>Lời cảm ơn (cuối video)</label><input type="text" id="aiThanks" value="Cảm ơn đã đến chung vui cùng chúng tôi"></div>
+      <button class="btn btn-gold" id="btnAI" style="width:100%;justify-content:center;margin-top:8px">🤖 Tạo video tự động</button>
+    </div>
+    <div class="ai-box">
+      <strong style="font-size:13px">🔀 AI hiệu ứng chuyển cảnh</strong>
+      <p class="hint" style="margin-top:6px">AI so sánh tông màu & độ sáng giữa các ảnh/video liền kề trên timeline để chọn hiệu ứng chuyển cảnh phù hợp (mượt cho ảnh gần màu, ấn tượng cho ảnh khác biệt), không lặp lại hiệu ứng liên tiếp.</p>
+      <button class="btn btn-gold" id="btnAITrans" style="width:100%;justify-content:center;margin-top:4px">🔀 Tự động phối chuyển cảnh</button>
+    </div>
+    <p class="small-note" id="aiStatus"></p>
+  `);
+  $('#btnAI').onclick=aiAutoCreate;
+  $('#btnAITrans').onclick=aiAutoTransitions;
+}
+
+/* --- BRAND/LOGO --- */
+function renderBrandPanel(){
+  panelHTML(`
+    <h3>Logo / Thương hiệu</h3>
+    <div class="dropzone" id="dzLogo">🏷️ Tải logo studio</div>
+    ${state.library.logo?`<img src="${state.library.logo.src}" style="max-width:100%;border-radius:8px;border:1px solid var(--border)">`:''}
+    <div class="field"><label>Vị trí</label><select id="logoCorner">
+      <option value="top-left">Trên trái</option><option value="top-right">Trên phải</option>
+      <option value="bottom-left">Dưới trái</option><option value="bottom-right">Dưới phải</option>
+      <option value="center">Giữa</option>
+    </select></div>
+    <div class="field"><label>Kích thước</label><div class="range-row"><input type="range" id="logoSize" min="6" max="30" value="${state.logoSettings.size}"><span>${state.logoSettings.size}%</span></div></div>
+    <div class="field"><label>Độ mờ</label><div class="range-row"><input type="range" id="logoOpacity" min="10" max="100" value="${state.logoSettings.opacity}"><span>${state.logoSettings.opacity}%</span></div></div>
+    <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="logoShow" ${state.logoSettings.show?'checked':''}> Hiển thị logo xuyên suốt video</label>
+  `);
+  $('#dzLogo').onclick=()=>$('#fileLogo').click();
+  $('#logoCorner').value=state.logoSettings.corner;
+  $('#logoCorner').onchange=e=>{ state.logoSettings.corner=e.target.value; drawFrame(state.playhead); };
+  $('#logoSize').oninput=e=>{ state.logoSettings.size=+e.target.value; drawFrame(state.playhead); e.target.nextElementSibling.textContent=e.target.value+'%'; };
+  $('#logoOpacity').oninput=e=>{ state.logoSettings.opacity=+e.target.value; drawFrame(state.playhead); e.target.nextElementSibling.textContent=e.target.value+'%'; };
+  $('#logoShow').onchange=e=>{ state.logoSettings.show=e.target.checked; drawFrame(state.playhead); };
+}
+
+/* ============================= FILE HANDLING ============================= */
+$('#fileImages').addEventListener('change', e=>handleFiles(e.target.files,'image'));
+$('#fileVideos').addEventListener('change', e=>handleFiles(e.target.files,'video'));
+$('#fileMusic').addEventListener('change', e=>handleFiles(e.target.files,'audio'));
+$('#fileLogo').addEventListener('change', e=>{
+  const f=e.target.files[0]; if(!f) return;
+  state.library.logo={src:URL.createObjectURL(f),name:f.name};
+  state.logoSettings.show=true;
+  renderPanel(); drawFrame(state.playhead);
+});
+
+function handleFiles(files,kind){
+  [...files].forEach(f=>{
+    const src = URL.createObjectURL(f);
+    if(kind==='image'){
+      const img = new Image();
+      img.onload=()=>{
+        const m={id:uid(),kind:'image',src,name:f.name,w:img.naturalWidth,h:img.naturalHeight,avgWarm:0};
+        analyzeImage(img,m);
+        state.library.images.push(m);
+        if(state.activeTool==='media') renderPanel();
+      };
+      img.src=src;
+    } else if(kind==='video'){
+      const v=document.createElement('video'); v.src=src; v.preload='metadata'; v.muted=true;
+      v.onloadedmetadata=()=>{
+        state.library.videos.push({id:uid(),kind:'video',src,name:f.name,w:v.videoWidth,h:v.videoHeight,duration:v.duration});
+        if(state.activeTool==='media') renderPanel();
+      };
+    } else if(kind==='audio'){
+      const a=document.createElement('audio'); a.src=src; a.preload='metadata';
+      a.onloadedmetadata=()=>{
+        state.library.music.push({id:uid(),src,name:f.name,duration:a.duration});
+        if(state.activeTool==='music') renderPanel();
+      };
+    }
+  });
+}
+// quick "smart" analysis: average warmth/brightness of image, used by AI auto-create to order photos nicely
+function analyzeImage(img,m){
+  try{
+    const c=document.createElement('canvas'); c.width=24;c.height=24;
+    const cx=c.getContext('2d'); cx.drawImage(img,0,0,24,24);
+    const d=cx.getImageData(0,0,24,24).data;
+    let r=0,g=0,b=0,n=0;
+    for(let i=0;i<d.length;i+=4){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; n++; }
+    r/=n; g/=n; b/=n;
+    m.avgWarm = (r - b); // positive = warm toned, negative = cool toned
+    m.brightness = (r+g+b)/3;
+  }catch(e){ m.avgWarm=0; m.brightness=128; }
+}
+
+/* ============================= TIMELINE DATA ============================= */
+function addClipToTimeline(media){
+  const clip = {
+    id:uid(), kind:'clip', mediaId:media.id, type:media.kind, src:media.src,
+    w:media.w, h:media.h,
+    duration: media.kind==='video' ? Math.min(media.duration||6,10) : 3.5,
+    naturalDuration: media.kind==='video' ? media.duration : null,
+    filter: state.defaultFilter || (state.template?TEMPLATES.find(t=>t.id===state.template).filter:'none'),
+    transition: state.defaultTransition || (state.template?TEMPLATES.find(t=>t.id===state.template).transition:'fade'),
+    kenBurns: media.kind==='image',
+    kbDir: state.timeline.clips.length%2===0?1:-1
+  };
+  state.timeline.clips.push(clip);
+  recalcTimeline(); renderTimeline(); drawFrame(state.playhead);
+}
+function addMusicToTimeline(m){
+  const lastEnd = state.timeline.music.reduce((mx,c)=>Math.max(mx,c.start+c.duration),0);
+  state.timeline.music.push({id:uid(),kind:'music',mediaId:m.id,src:m.src,name:m.name,start:lastEnd,duration:Math.min(m.duration,60),fullDuration:m.duration,volume:80,fadeOut:true});
+  renderTimeline(); syncAudioGraph();
+}
+function recalcTimeline(){
+  let t=0;
+  state.timeline.clips.forEach((c,i)=>{
+    c.start=t;
+    t += c.duration - (i<state.timeline.clips.length-1?TRANSITION_DUR:0);
+  });
+  const clipsEnd = state.timeline.clips.length? t : 0;
+  const textsEnd = state.timeline.texts.reduce((mx,x)=>Math.max(mx,x.start+x.duration),0);
+  const musicEnd = state.timeline.music.reduce((mx,x)=>Math.max(mx,x.start+x.duration),0);
+  state.totalDuration = Math.max(clipsEnd, textsEnd, musicEnd, 3);
+  seekBar.max = state.totalDuration;
+  tlDuration.textContent = 'Tổng thời lượng: '+fmtTime(state.totalDuration);
+}
+
+/* ============================= TIMELINE RENDER ============================= */
+function renderTimeline(){
+  const pps = PX_PER_SEC*state.tlZoom;
+  const totalW = Math.max(600, (state.totalDuration+4)*pps);
+  tlRuler.style.width = totalW+'px';
+  tlRuler.innerHTML='';
+  for(let s=0;s<=state.totalDuration+4;s+=Math.max(1,Math.round(2/state.tlZoom))){
+    const sp=document.createElement('span'); sp.style.left=(s*pps)+'px'; sp.textContent=fmtTime(s);
+    tlRuler.appendChild(sp);
+  }
+  [trackClips,trackText,trackMusic].forEach(t=>{ t.style.width=totalW+'px'; t.innerHTML=''; });
+
+  state.timeline.clips.forEach((c,i)=>{
+    const el=document.createElement('div'); el.className='clip'+(isSel(c)?' selected':'');
+    el.style.left=(c.start*pps)+'px'; el.style.width=(c.duration*pps)+'px';
+    const thumb = c.type==='image' ? `<img class="thumb" src="${c.src}">` : `<video class="thumb" src="${c.src}" muted></video>`;
+    el.innerHTML = thumb + `<span class="lbl">${c.type==='image'?'🖼':'🎬'} ${fmtTime(c.duration)}</span><div class="trim l"></div><div class="trim r"></div>`;
+    el.draggable=true;
+    el.ondragstart=ev=>ev.dataTransfer.setData('text/plain',i);
+    el.ondragover=ev=>ev.preventDefault();
+    el.ondrop=ev=>{ ev.preventDefault(); const from=+ev.dataTransfer.getData('text/plain'); reorderClip(from,i); };
+    el.onclick=(ev)=>{ if(ev.target.classList.contains('trim'))return; select('clip',c.id); };
+    bindTrim(el.querySelector('.trim.r'),c,'r');
+    trackClips.appendChild(el);
+  });
+
+  state.timeline.texts.forEach(tx=>{
+    const el=document.createElement('div'); el.className='clip text-clip'+(isSel(tx)?' selected':'');
+    el.style.left=(tx.start*pps)+'px'; el.style.width=(tx.duration*pps)+'px';
+    el.innerHTML=`<span class="lbl">${tx.isSticker?tx.content:'🔤 '+tx.content.slice(0,14)}</span><div class="trim l"></div><div class="trim r"></div>`;
+    el.onclick=()=>select('text',tx.id);
+    makeDraggableClip(el,tx,pps);
+    trackText.appendChild(el);
+  });
+
+  state.timeline.music.forEach(mc=>{
+    const el=document.createElement('div'); el.className='clip music-clip'+(isSel(mc)?' selected':'');
+    el.style.left=(mc.start*pps)+'px'; el.style.width=(mc.duration*pps)+'px';
+    el.innerHTML=`<span class="lbl">🎵 ${mc.name}</span><div class="trim l"></div><div class="trim r"></div>`;
+    el.onclick=()=>select('music',mc.id);
+    makeDraggableClip(el,mc,pps);
+    trackMusic.appendChild(el);
+  });
+
+  renderPlayhead();
+}
+function bindTrim(handle,clip,side){
+  handle.onmousedown=e=>{
+    e.stopPropagation(); e.preventDefault();
+    const startX=e.clientX; const startDur=clip.duration; const pps=PX_PER_SEC*state.tlZoom;
+    function mv(ev){ const dx=(ev.clientX-startX)/pps; clip.duration=clamp(startDur+dx,0.5,30); recalcTimeline(); renderTimeline(); drawFrame(state.playhead); }
+    function up(){ document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); }
+    document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up);
+  };
+}
+function makeDraggableClip(el,obj,pps){
+  el.onmousedown=e=>{
+    if(e.target.classList.contains('trim')) return;
+    const startX=e.clientX; const startVal=obj.start;
+    function mv(ev){ const dx=(ev.clientX-startX)/pps; obj.start=clamp(startVal+dx,0,state.totalDuration); renderTimeline(); }
+    function up(){ document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); recalcTimeline(); renderTimeline(); syncAudioGraph(); }
+    document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up);
+  };
+  el.querySelectorAll('.trim').forEach(h=>{
+    h.onmousedown=e=>{
+      e.stopPropagation(); const startX=e.clientX; const startDur=obj.duration;
+      function mv(ev){ const dx=(ev.clientX-startX)/pps; obj.duration=clamp(startDur+dx,0.5,60); renderTimeline(); }
+      function up(){ document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); recalcTimeline(); renderTimeline(); }
+      document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up);
+    };
+  });
+}
+function reorderClip(from,to){
+  const arr=state.timeline.clips; const [item]=arr.splice(from,1); arr.splice(to,0,item);
+  recalcTimeline(); renderTimeline(); drawFrame(state.playhead);
+}
+function renderPlayhead(){
+  document.querySelectorAll('.tl-playhead').forEach(p=>p.remove());
+  const pps=PX_PER_SEC*state.tlZoom;
+  [trackClips,trackText,trackMusic,tlRuler].forEach(t=>{
+    const p=document.createElement('div'); p.className='tl-playhead'; p.style.left=(state.playhead*pps)+'px'; p.style.height=t.offsetHeight+'px';
+    t.appendChild(p);
+  });
+}
+$('#tlZoom').addEventListener('input',e=>{ state.tlZoom=e.target.value/60; renderTimeline(); });
+$('#tlTracks').addEventListener('click',e=>{
+  if(e.target.closest('.clip')) return;
+  const rect = tlRuler.getBoundingClientRect();
+  const pps=PX_PER_SEC*state.tlZoom;
+  const t = clamp((e.clientX-rect.left)/pps,0,state.totalDuration);
+  seekTo(t);
+});
+
+/* ============================= SELECTION ============================= */
+function select(kind,id){ state.selected={type:kind,id}; renderTimeline(); renderPropPanel(); if(state.activeTool==='effects'||state.activeTool==='filters'||state.activeTool==='transitions'||state.activeTool==='text') renderPanel(); }
+function isSel(obj){ return state.selected.id===obj.id; }
+function getSelected(){
+  if(!state.selected.id) return null;
+  if(state.selected.type==='clip') return {kind:'clip',...state.timeline.clips.find(c=>c.id===state.selected.id)};
+  if(state.selected.type==='text') return {kind:'text',...state.timeline.texts.find(c=>c.id===state.selected.id)};
+  if(state.selected.type==='music') return {kind:'music',...state.timeline.music.find(c=>c.id===state.selected.id)};
+  return null;
+}
+function getSelectedRaw(){
+  if(!state.selected.id) return null;
+  if(state.selected.type==='clip') return state.timeline.clips.find(c=>c.id===state.selected.id);
+  if(state.selected.type==='text') return state.timeline.texts.find(c=>c.id===state.selected.id);
+  if(state.selected.type==='music') return state.timeline.music.find(c=>c.id===state.selected.id);
+  return null;
+}
+function renderPropPanel(){
+  const obj=getSelectedRaw();
+  if(!obj){ propPanel.classList.remove('show'); return; }
+  propPanel.classList.add('show');
+  let body='';
+  if(state.selected.type==='clip'){
+    body=`<div class="prop-row"><span>Thời lượng</span><span>${obj.duration.toFixed(1)}s</span></div>
+      <div class="prop-row"><span>Bộ lọc</span><span>${FILTERS.find(f=>f.id===obj.filter)?.name||'-'}</span></div>
+      <div class="prop-row"><span>Chuyển cảnh</span><span>${TRANSITIONS.find(t=>t.id===obj.transition)?.name||'-'}</span></div>
+      <div class="prop-row"><label style="margin:0"><input type="checkbox" id="ppKB" ${obj.kenBurns?'checked':''}> Ken Burns</label></div>
+      <div class="prop-row"><button class="btn" id="ppLeft">◀ Trái</button><button class="btn" id="ppRight">Phải ▶</button></div>
+      <button class="btn danger-btn" id="ppDel" style="width:100%;justify-content:center">🗑 Xóa khối này</button>`;
+  } else if(state.selected.type==='text'){
+    body=`<div class="prop-row"><span>Nội dung</span><span>${(obj.content||'').slice(0,16)}</span></div>
+      <button class="btn danger-btn" id="ppDel" style="width:100%;justify-content:center">🗑 Xóa</button>`;
+  } else if(state.selected.type==='music'){
+    body=`<div class="field"><label>Âm lượng</label><input type="range" id="ppVol" min="0" max="100" value="${obj.volume}"></div>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ppFade" ${obj.fadeOut?'checked':''}> Fade out cuối bài</label>
+      <button class="btn danger-btn" id="ppDel" style="width:100%;justify-content:center">🗑 Xóa</button>`;
+  }
+  propPanel.innerHTML = `<h4>Thuộc tính <button class="close" id="ppClose">×</button></h4>${body}`;
+  $('#ppClose').onclick=()=>{ state.selected={type:null,id:null}; renderPropPanel(); renderTimeline(); };
+  const del=$('#ppDel'); if(del) del.onclick=()=>deleteSelected();
+  if(state.selected.type==='clip'){
+    $('#ppKB').onchange=e=>{ obj.kenBurns=e.target.checked; drawFrame(state.playhead); };
+    $('#ppLeft').onclick=()=>{ const i=state.timeline.clips.indexOf(obj); if(i>0) reorderClip(i,i-1); };
+    $('#ppRight').onclick=()=>{ const i=state.timeline.clips.indexOf(obj); if(i<state.timeline.clips.length-1) reorderClip(i,i+1); };
+  }
+  if(state.selected.type==='music'){
+    $('#ppVol').oninput=e=>{ obj.volume=+e.target.value; syncAudioGraph(); };
+    $('#ppFade').onchange=e=>{ obj.fadeOut=e.target.checked; };
+  }
+}
+function deleteSelected(){
+  const t=state.selected.type,id=state.selected.id;
+  const arrKey = t==='clip'?'clips':t==='text'?'texts':'music';
+  state.timeline[arrKey]=state.timeline[arrKey].filter(o=>o.id!==id);
+  state.selected={type:null,id:null};
+  recalcTimeline(); renderTimeline(); renderPropPanel(); drawFrame(state.playhead); syncAudioGraph();
+}
+
+/* ============================= CANVAS RENDERING ============================= */
+function getMediaEl(clip){
+  if(mediaPool[clip.mediaId]) return mediaPool[clip.mediaId];
+  let el;
+  if(clip.type==='image'){ el=new Image(); el.src=clip.src; }
+  else { el=document.createElement('video'); el.src=clip.src; el.muted=true; el.playsInline=true; el.preload='auto'; }
+  mediaPool[clip.mediaId]=el;
+  return el;
+}
+function drawCover(context,el,dx,dy,dw,dh,scale,panX,panY){
+  const iw = el.videoWidth||el.naturalWidth||el.width||dw;
+  const ih = el.videoHeight||el.naturalHeight||el.height||dh;
+  if(!iw||!ih) return;
+  const ir=iw/ih, dr=dw/dh;
+  let sw,sh,sx,sy;
+  if(ir>dr){ sh=ih/scale; sw=sh*dr; } else { sw=iw/scale; sh=sw/dr; }
+  sx = (iw-sw)/2 + panX*(iw-sw)/2;
+  sy = (ih-sh)/2 + panY*(ih-sh)/2;
+  sx=clamp(sx,0,iw-sw); sy=clamp(sy,0,ih-sh);
+  try{ context.drawImage(el,sx,sy,sw,sh,dx,dy,dw,dh); }catch(e){}
+}
+function findActiveClips(t){
+  const cs=state.timeline.clips; const active=[];
+  for(let i=0;i<cs.length;i++){
+    const c=cs[i];
+    if(t>=c.start && t<c.start+c.duration+0.001) active.push({clip:c,idx:i});
+  }
+  return active;
+}
+function drawFrame(t){
+  const dims = ASPECTS[state.aspect];
+  const W=canvas.width, H=canvas.height;
+  ctx.save();
+  ctx.clearRect(0,0,W,H);
+  // background
+  ctx.fillStyle = state.background.mode==='color'?state.background.color:'#000';
+  ctx.fillRect(0,0,W,H);
+
+  const active = findActiveClips(t);
+  if(active.length===1){
+    drawClipFull(active[0].clip, t-active[0].clip.start, 1, 'none');
+  } else if(active.length===2){
+    const [a,b] = active[0].clip.start<active[1].clip.start ? [active[0],active[1]] : [active[1],active[0]];
+    const p = clamp((t-b.clip.start)/TRANSITION_DUR,0,1);
+    drawTransition(a.clip,t-a.clip.start,b.clip,t-b.clip.start,p,a.clip.transition||'fade');
+  }
+  // texts & stickers
+  state.timeline.texts.forEach(tx=>{
+    if(t>=tx.start && t<tx.start+tx.duration) drawTextOverlay(tx, t-tx.start);
+  });
+  // logo
+  if(state.logoSettings.show && state.library.logo){
+    drawLogo();
+  }
+  ctx.restore();
+  drawOverlayGuides();
+  updatePlayerUI();
+}
+function drawClipFull(clip,localT,alpha,extraFilter){
+  const el=getMediaEl(clip);
+  if(clip.type==='video'){
+    try{ if(Math.abs(el.currentTime-localT)>0.06) el.currentTime=clamp(localT,0,(el.duration||localT)); }catch(e){}
+  }
+  const W=canvas.width,H=canvas.height;
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.filter = (FILTERS.find(f=>f.id===clip.filter)?.css || '') + (extraFilter?(' '+extraFilter):'');
+  let scale=1,panX=0,panY=0;
+  if(clip.kenBurns && clip.type==='image'){
+    const p = clamp(localT/clip.duration,0,1);
+    scale = 1 + 0.14*p;
+    panX = clip.kbDir * p;
+    panY = 0.15*p;
+  }
+  // background blur fill
+  if(state.background.mode==='blur'){
+    ctx.save(); ctx.filter=(FILTERS.find(f=>f.id===clip.filter)?.css||'')+' blur(40px) brightness(.7)';
+    drawCover(ctx,el,0,0,W,H,1,0,0);
+    ctx.restore();
+    ctx.filter = FILTERS.find(f=>f.id===clip.filter)?.css || '';
+  }
+  drawContain(ctx,el,W,H,scale,panX,panY);
+  ctx.restore();
+}
+function drawContain(context,el,W,H,scale,panX,panY){
+  const iw = el.videoWidth||el.naturalWidth||el.width||W;
+  const ih = el.videoHeight||el.naturalHeight||el.height||H;
+  if(!iw||!ih) return;
+  const ir=iw/ih, dr=W/H;
+  // contain within W,H then apply zoom (scale) centered, with slight pan drift
+  let baseW,baseH;
+  if(ir>dr){ baseW=W; baseH=W/ir; } else { baseH=H; baseW=H*ir; }
+  const zw=baseW*scale, zh=baseH*scale;
+  const dx = (W-zw)/2 + panX*24;
+  const dy = (H-zh)/2 + panY*24;
+  try{ context.drawImage(el,dx,dy,zw,zh); }catch(e){}
+}
+function drawTransition(clipA,tA,clipB,tB,p,type){
+  const W=canvas.width,H=canvas.height;
+  if(type==='fade'){
+    drawClipFull(clipA,tA,1-p);
+    drawClipFull(clipB,tB,p);
+  } else if(type==='slide'){
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();
+    ctx.translate(-p*W,0); drawClipFull(clipA,tA,1); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();
+    ctx.translate((1-p)*W,0); drawClipFull(clipB,tB,1); ctx.restore();
+  } else if(type==='zoom'){
+    drawClipFull(clipA,tA,1-p);
+    ctx.save(); ctx.translate(W/2,H/2); ctx.scale(0.85+0.15*p,0.85+0.15*p); ctx.translate(-W/2,-H/2);
+    drawClipFull(clipB,tB,p); ctx.restore();
+  } else if(type==='wipe'){
+    drawClipFull(clipA,tA,1);
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W*p,H); ctx.clip();
+    drawClipFull(clipB,tB,1); ctx.restore();
+  } else if(type==='circle'){
+    drawClipFull(clipA,tA,1);
+    const maxR = Math.hypot(W,H)/2;
+    ctx.save(); ctx.beginPath(); ctx.arc(W/2,H/2,Math.max(1,p*maxR),0,Math.PI*2); ctx.clip();
+    drawClipFull(clipB,tB,1); ctx.restore();
+  } else if(type==='blurfade'){
+    const blurAmt = Math.sin(p*Math.PI)*14;
+    const bf = blurAmt>0.4 ? ('blur('+blurAmt.toFixed(1)+'px)') : '';
+    drawClipFull(clipA,tA,1-p,bf);
+    drawClipFull(clipB,tB,p,bf);
+  } else if(type==='spin'){
+    ctx.save(); ctx.translate(W/2,H/2); ctx.rotate(-0.18*p); ctx.scale(1-0.15*p,1-0.15*p); ctx.translate(-W/2,-H/2);
+    drawClipFull(clipA,tA,1-p); ctx.restore();
+    ctx.save(); ctx.translate(W/2,H/2); ctx.rotate(0.18*(1-p)); ctx.scale(0.85+0.15*p,0.85+0.15*p); ctx.translate(-W/2,-H/2);
+    drawClipFull(clipB,tB,p); ctx.restore();
+  } else if(type==='pushup'){
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();
+    ctx.translate(0,-p*H); drawClipFull(clipA,tA,1); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();
+    ctx.translate(0,(1-p)*H); drawClipFull(clipB,tB,1); ctx.restore();
+  }
+}
+function drawTextOverlay(tx,localT){
+  const W=canvas.width,H=canvas.height;
+  let alpha=1, ty=0, scale=1;
+  const fadeT=0.4;
+  if(localT<fadeT) alpha=localT/fadeT;
+  else if(localT>tx.duration-fadeT) alpha=(tx.duration-localT)/fadeT;
+  alpha=clamp(alpha,0,1);
+  if(tx.anim==='slideup') ty=(1-Math.min(localT/fadeT,1))*30;
+  if(tx.anim==='zoom') scale=0.85+0.15*Math.min(localT/fadeT,1);
+  let text=tx.content;
+  if(tx.anim==='typewriter'){ const n=Math.floor(clamp(localT/(tx.duration*0.6),0,1)*text.length); text=text.slice(0,n); }
+  const y = tx.pos==='top'?H*0.18 : tx.pos==='bottom'?H*0.85 : (tx.y!==undefined?tx.y*H:H*0.5);
+  const x = tx.x!==undefined?tx.x*W:W*0.5;
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.translate(x,y+ty);
+  ctx.scale(scale,scale);
+  ctx.font = (tx.size||60)+'px '+(tx.font||FONTS[0]);
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=14;
+  ctx.fillStyle = tx.color||'#fff';
+  ctx.fillText(text,0,0);
+  ctx.restore();
+}
+function drawLogo(){
+  const el = mediaPool['logo'] || (()=>{ const im=new Image(); im.src=state.library.logo.src; mediaPool['logo']=im; return im; })();
+  if(!el.complete && !el.naturalWidth) return;
+  const W=canvas.width,H=canvas.height;
+  const sizePx = W*(state.logoSettings.size/100);
+  const ratio = (el.naturalHeight||1)/(el.naturalWidth||1);
+  const w=sizePx, h=sizePx*ratio;
+  const pad=W*0.025;
+  let x=pad,y=pad;
+  const c=state.logoSettings.corner;
+  if(c==='top-right'){ x=W-w-pad; y=pad; }
+  if(c==='bottom-left'){ x=pad; y=H-h-pad; }
+  if(c==='bottom-right'){ x=W-w-pad; y=H-h-pad; }
+  if(c==='center'){ x=(W-w)/2; y=(H-h)/2; }
+  ctx.save(); ctx.globalAlpha=state.logoSettings.opacity/100;
+  try{ ctx.drawImage(el,x,y,w,h); }catch(e){}
+  ctx.restore();
+}
+function drawOverlayGuides(){
+  octx.clearRect(0,0,overlay.width,overlay.height);
+  if(state.exporting) return;
+  const W=overlay.width,H=overlay.height;
+  if(state.showGrid){
+    octx.strokeStyle='rgba(255,255,255,.35)'; octx.lineWidth=1;
+    for(let i=1;i<3;i++){ octx.beginPath(); octx.moveTo(W*i/3,0); octx.lineTo(W*i/3,H); octx.stroke();
+      octx.beginPath(); octx.moveTo(0,H*i/3); octx.lineTo(W,H*i/3); octx.stroke(); }
+  }
+  if(state.showSafe){
+    octx.strokeStyle='rgba(255,196,0,.8)'; octx.setLineDash([10,6]); octx.lineWidth=2;
+    const mx=W*0.08,my=H*0.08;
+    octx.strokeRect(mx,my,W-2*mx,H-2*my);
+    octx.setLineDash([]);
+  }
+}
+
+/* ============================= PLAYBACK ============================= */
+function ensureAudio(){
+  if(audioCtx) return;
+  audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  streamDest = audioCtx.createMediaStreamDestination();
+}
+function syncAudioGraph(){
+  ensureAudio();
+  Object.keys(audioPool).forEach(id=>{
+    if(!state.timeline.music.find(m=>m.id===id)){ try{audioPool[id].el.pause();}catch(e){} delete audioPool[id]; }
+  });
+  state.timeline.music.forEach(mc=>{
+    if(!audioPool[mc.id]){
+      const el=document.createElement('audio'); el.src=mc.src; el.crossOrigin='anonymous';
+      const source = audioCtx.createMediaElementSource(el);
+      const gain = audioCtx.createGain();
+      source.connect(gain); gain.connect(audioCtx.destination); gain.connect(streamDest);
+      audioPool[mc.id]={el,source,gain};
+    }
+    audioPool[mc.id].gain.gain.value = mc.volume/100;
+  });
+}
+function updatePlayerUI(){
+  seekBar.value=state.playhead;
+  timeLbl.textContent = fmtTime(state.playhead)+' / '+fmtTime(state.totalDuration);
+  renderPlayhead();
+}
+function tick(ts){
+  if(!state.playing){ return; }
+  if(!lastTs) lastTs=ts;
+  const dt=(ts-lastTs)/1000; lastTs=ts;
+  state.playhead += dt;
+  if(state.playhead>=state.totalDuration){
+    if($('#loopChk').checked && !state.exporting){ state.playhead=0; }
+    else { state.playhead=state.totalDuration; stopPlayback(); if(state.exporting) finishExport(); }
+  }
+  drawFrame(state.playhead);
+  syncMusicPlayback();
+  if(state.playing) rafId=requestAnimationFrame(tick);
+}
+function syncMusicPlayback(){
+  state.timeline.music.forEach(mc=>{
+    const a=audioPool[mc.id]; if(!a) return;
+    const active = state.playhead>=mc.start && state.playhead<mc.start+mc.duration;
+    if(active){
+      if(a.el.paused){ try{ a.el.currentTime = state.playhead-mc.start; a.el.play().catch(()=>{}); }catch(e){} }
+      let vol = mc.volume/100;
+      if(mc.fadeOut){ const remain=(mc.start+mc.duration)-state.playhead; if(remain<1.2) vol*=clamp(remain/1.2,0,1); }
+      a.gain.gain.value=vol;
+    } else if(!a.el.paused){ a.el.pause(); }
+  });
+}
+function startPlayback(){
+  ensureAudio(); if(audioCtx.state==='suspended') audioCtx.resume();
+  syncAudioGraph();
+  state.playing=true; lastTs=0;
+  $('#playIcon').innerHTML='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+  rafId=requestAnimationFrame(tick);
+}
+function stopPlayback(){
+  state.playing=false;
+  $('#playIcon').innerHTML='<path d="M8 5v14l11-7z"/>';
+  Object.values(audioPool).forEach(a=>{ try{a.el.pause();}catch(e){} });
+}
+function seekTo(t){
+  state.playhead=clamp(t,0,state.totalDuration);
+  drawFrame(state.playhead);
+  Object.values(audioPool).forEach(a=>{ try{a.el.pause();}catch(e){} });
+}
+$('#btnPlay').onclick=()=>{ state.playing?stopPlayback():startPlayback(); };
+seekBar.addEventListener('input',e=>seekTo(+e.target.value));
+
+/* ============================= AI AUTO CREATE ============================= */
+function aiAutoCreate(){
+  const status=$('#aiStatus');
+  const media = [...state.library.images, ...state.library.videos];
+  if(media.length===0){ status.textContent='⚠️ Hãy tải ảnh/video lên trước.'; status.style.color='#c0564f'; return; }
+  status.style.color='#8a7f6e'; status.textContent='🔎 Đang phân tích ảnh & sắp xếp...';
+  // sort images by warmth then brightness for a pleasant flow, keep videos at natural spots (start/mid/end)
+  const images = state.library.images.slice().sort((a,b)=>(a.avgWarm-a.brightness*0.1)-(b.avgWarm-b.brightness*0.1));
+  const videos = state.library.videos.slice();
+  state.timeline.clips=[]; state.timeline.texts=[];
+  const tpl = state.template ? TEMPLATES.find(t=>t.id===state.template) : TEMPLATES[0];
+  state.template = tpl.id; state.background.color = tpl.bg;
+  const transitions=['fade','slide','zoom','blurfade','circle','spin'];
+  let seq=[];
+  if(videos[0]) seq.push(videos[0]);
+  images.forEach((img,i)=>{ seq.push(img); if(videos[i+1]) seq.push(videos[i+1]); });
+  seq.forEach((m,i)=>{
+    state.timeline.clips.push({
+      id:uid(),kind:'clip',mediaId:m.id,type:m.kind,src:m.src,w:m.w,h:m.h,
+      duration:m.kind==='video'?Math.min(m.duration||5,7):3.2,
+      naturalDuration:m.kind==='video'?m.duration:null,
+      filter:'none', transition:transitions[i%transitions.length],
+      kenBurns:m.kind==='image', kbDir:i%2===0?1:-1
+    });
+  });
+  recalcTimeline();
+  const names = $('#aiNames').value.trim() || 'Cô Dâu & Chú Rể';
+  const date = $('#aiDate').value.trim();
+  const thanks = $('#aiThanks').value.trim() || 'Cảm ơn đã đến chung vui cùng chúng tôi';
+  state.timeline.texts.push({id:uid(),kind:'text',content:names,start:0.3,duration:3,size:78,color:'#ffffff',font:tpl.font,anim:'fade',pos:'center',x:0.5,y:0.55});
+  if(date) state.timeline.texts.push({id:uid(),kind:'text',content:date,start:0.6,duration:2.6,size:32,color:tpl.accent,font:FONTS[3],anim:'fade',pos:'center',x:0.5,y:0.68});
+  const endStart = Math.max(0,state.totalDuration-3);
+  state.timeline.texts.push({id:uid(),kind:'text',content:thanks,start:endStart,duration:3,size:44,color:'#ffffff',font:tpl.font,anim:'fade',pos:'center',x:0.5,y:0.5});
+  recalcTimeline();
+  if(state.library.music.length && state.timeline.music.length===0){ addMusicToTimeline(state.library.music[0]); }
+  renderTimeline(); drawFrame(0); seekTo(0);
+  status.style.color='#3f8a5c'; status.textContent='✅ Đã tạo video tự động! Xem trước bên phải, có thể chỉnh sửa thêm.';
+}
+
+function getMediaById(id){
+  return state.library.images.find(m=>m.id===id) || state.library.videos.find(m=>m.id===id) || null;
+}
+/* AI tool: analyze color/brightness similarity between consecutive clips and assign a
+   varied, non-repeating transition effect for each pair — smoother transitions for
+   similar-looking images, punchier ones where the visual jump is bigger. */
+function aiAutoTransitions(){
+  const status = $('#aiStatus');
+  const clips = state.timeline.clips;
+  if(clips.length<2){
+    if(status){ status.style.color='#c0564f'; status.textContent='⚠️ Cần ít nhất 2 khối video/ảnh trên timeline.'; }
+    return;
+  }
+  const smooth=['fade','blurfade','slide','zoom'];
+  const punchy=['circle','wipe','spin','pushup'];
+  let last=null;
+  for(let i=0;i<clips.length-1;i++){
+    const m1=getMediaById(clips[i].mediaId), m2=getMediaById(clips[i+1].mediaId);
+    let diff=18; // default mid-range if we can't analyze (e.g. video clips)
+    if(m1 && m2 && m1.avgWarm!==undefined && m2.avgWarm!==undefined){
+      diff = Math.abs((m1.avgWarm||0)-(m2.avgWarm||0)) + Math.abs((m1.brightness||128)-(m2.brightness||128));
+    }
+    const pool = diff>34 ? punchy : smooth;
+    let choices = pool.filter(id=>id!==last);
+    if(choices.length===0) choices=pool;
+    const pick = choices[Math.floor(Math.random()*choices.length)];
+    clips[i].transition = pick;
+    last = pick;
+  }
+  recalcTimeline(); renderTimeline(); drawFrame(state.playhead); renderPanel();
+  if(status){ status.style.color='#3f8a5c'; status.textContent='✅ Đã phối hiệu ứng chuyển cảnh AI cho '+(clips.length-1)+' điểm chuyển trên timeline.'; }
+}
+
+/* ============================= ASPECT / VIEW CONTROLS ============================= */
+$('#aspectGroup').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  state.aspect=b.dataset.aspect;
+  [...$('#aspectGroup').children].forEach(x=>x.classList.toggle('active',x===b));
+  applyCanvasSize();
+});
+function applyCanvasSize(){
+  const scaleMap={low:0.5,medium:0.75,high:1};
+  const dims=ASPECTS[state.aspect];
+  const s = state.exporting?1:scaleMap[state.quality];
+  const w=Math.round(dims.w*s), h=Math.round(dims.h*s);
+  canvas.width=w; canvas.height=h; overlay.width=w; overlay.height=h;
+  $('#resLbl').textContent = dims.w+'×'+dims.h+' ('+dims.label.split('·')[1].trim()+')';
+  fitCanvasShell();
+  drawFrame(state.playhead);
+}
+function fitCanvasShell(){
+  const wrap=$('#canvasWrap');
+  const maxW=wrap.clientWidth-40, maxH=wrap.clientHeight-40;
+  const dims=ASPECTS[state.aspect];
+  let w=maxW, h=w*(dims.h/dims.w);
+  if(h>maxH){ h=maxH; w=h*(dims.w/dims.h); }
+  w*=state.previewZoom; h*=state.previewZoom;
+  canvasShell.style.width=w+'px'; canvasShell.style.height=h+'px';
+  canvas.style.width='100%'; canvas.style.height='100%';
+  overlay.style.width='100%'; overlay.style.height='100%';
+}
+window.addEventListener('resize',fitCanvasShell);
+$('#btnGrid').onclick=()=>{ state.showGrid=!state.showGrid; $('#btnGrid').classList.toggle('active',state.showGrid); drawOverlayGuides(); };
+$('#btnSafe').onclick=()=>{ state.showSafe=!state.showSafe; $('#btnSafe').classList.toggle('active',state.showSafe); drawOverlayGuides(); };
+$('#btnZoomIn').onclick=()=>{ state.previewZoom=clamp(state.previewZoom+0.15,0.4,2.2); fitCanvasShell(); };
+$('#btnZoomOut').onclick=()=>{ state.previewZoom=clamp(state.previewZoom-0.15,0.4,2.2); fitCanvasShell(); };
+$('#btnFullscreen').onclick=()=>{ if(canvasShell.requestFullscreen) canvasShell.requestFullscreen(); };
+
+/* ============================= EXPORT ============================= */
+function pickMime(){
+  const opts=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  for(const o of opts){ if(window.MediaRecorder && MediaRecorder.isTypeSupported(o)) return o; }
+  return '';
+}
+let recorder=null, chunks=[];
+$('#btnExport').onclick=()=>{
+  if(state.timeline.clips.length===0){ alert('Hãy thêm ít nhất một ảnh hoặc video vào timeline trước khi xuất.'); return; }
+  startExport();
+};
+function startExport(){
+  ensureAudio(); if(audioCtx.state==='suspended') audioCtx.resume();
+  syncAudioGraph();
+  state.exporting=true;
+  state.quality='high';
+  applyCanvasSize();
+  const canvasStream = canvas.captureStream(30);
+  const combined = new MediaStream([...canvasStream.getVideoTracks(), ...streamDest.stream.getAudioTracks()]);
+  const mime = pickMime();
+  chunks=[];
+  try{ recorder = new MediaRecorder(combined, mime?{mimeType:mime,videoBitsPerSecond:8_000_000}:undefined); }
+  catch(e){ alert('Trình duyệt không hỗ trợ ghi video. Hãy dùng Chrome mới nhất.'); state.exporting=false; return; }
+  recorder.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+  recorder.onstop=onExportStop;
+  recorder.start(250);
+  $('#exportOverlay').classList.add('show');
+  state.playhead=0;
+  Object.values(audioPool).forEach(a=>{ try{a.el.pause(); a.el.currentTime=0;}catch(e){} });
+  state.playing=true; lastTs=0;
+  rafId=requestAnimationFrame(exportTick);
+}
+function exportTick(ts){
+  if(!lastTs) lastTs=ts;
+  const dt=(ts-lastTs)/1000; lastTs=ts;
+  state.playhead+=dt;
+  const pct = clamp(state.playhead/state.totalDuration,0,1)*100;
+  $('#exportProgress').style.width=pct+'%'; $('#exportPct').textContent=Math.round(pct)+'%';
+  if(state.playhead>=state.totalDuration){ state.playhead=state.totalDuration; drawFrame(state.playhead); syncMusicPlayback(); finishExport(); return; }
+  drawFrame(state.playhead); syncMusicPlayback();
+  rafId=requestAnimationFrame(exportTick);
+}
+function finishExport(){
+  state.playing=false;
+  setTimeout(()=>{ if(recorder && recorder.state!=='inactive') recorder.stop(); },300);
+}
+function onExportStop(){
+  const blob = new Blob(chunks, {type:'video/webm'});
+  const url = URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='zit-network-'+state.aspect.replace(':','x')+'.webm';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  $('#exportOverlay').classList.remove('show');
+  $('#exportProgress').style.width='0%'; $('#exportPct').textContent='0%';
+  state.exporting=false; state.quality='medium';
+  Object.values(audioPool).forEach(a=>{ try{a.el.pause();}catch(e){} });
+  applyCanvasSize();
+}
+
+/* ============================= HELP ============================= */
+$('#btnHelp').onclick=()=>{
+  alert('ZIT-Network · Edit - Web - Studio Video\n\nHướng dẫn nhanh:\n\n1) Vào mục Media để tải ảnh/video/nhạc.\n2) Chọn một Mẫu có sẵn, hoặc dùng AI Tools để tự động dựng video.\n3) Kéo thả, cắt và sắp xếp các khối trên Timeline.\n4) Thêm chữ, hiệu ứng, sticker, logo studio.\n5) Trong mục Chuyển cảnh hoặc AI Tools, dùng "AI tự động phối chuyển cảnh" để AI tự chọn hiệu ứng chuyển cảnh phù hợp giữa các ảnh/video.\n6) Chọn tỷ lệ khung hình phù hợp (16:9 sân khấu, 9:16 story...).\n7) Nhấn "Xuất video" để tải file video về máy (định dạng WebM chất lượng cao, phát được trên hầu hết màn hình/LED/trình chiếu hiện đại).\n\nThực hiện: Đoàn Hữu Vinh · huuvinhit98@gmail.com');
+};
+
+/* ============================= INIT ============================= */
+function init(){
+  selectTool('media');
+  recalcTimeline();
+  renderTimeline();
+  applyCanvasSize();
+  drawFrame(0);
+}
+init();
+
+})();
+</script>
+</body>
+</html>
