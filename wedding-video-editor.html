@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZIT-Network · Edit - Web - Studio Video</title>
+<title>Wedding Video Editor AI · Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -115,7 +115,6 @@ header.topbar{
 .chip-row{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:11.5px;background:#fff;color:#6b6155}
 .chip.active{background:var(--dark);color:#fff;border-color:var(--dark)}
-.credit-tag{position:fixed;bottom:6px;right:12px;font-size:10px;color:#a99b82;opacity:.85;z-index:60;pointer-events:none;background:rgba(255,255,255,.7);padding:2px 8px;border-radius:6px}
 
 /* ===== CANVAS AREA ===== */
 .stage{flex:1 1 auto;display:flex;flex-direction:column;min-width:0;background:#EFE9DC;position:relative}
@@ -199,7 +198,7 @@ header.topbar{
   <header class="topbar">
     <div class="brand">
       <div class="mark">W</div>
-      <div class="name">ZIT-Network <small>EDIT · WEB · STUDIO VIDEO</small></div>
+      <div class="name">Wedding Video Editor <small>AI STUDIO · VIDEO CƯỚI</small></div>
     </div>
     <div class="top-actions">
       <div class="aspect-group" id="aspectGroup">
@@ -291,8 +290,6 @@ header.topbar{
 <input type="file" id="fileMusic" accept="audio/*" multiple class="hidden">
 <input type="file" id="fileLogo" accept="image/*" class="hidden">
 
-<div class="credit-tag">ZIT-Network · Thực hiện: Đoàn Hữu Vinh · huuvinhit98@gmail.com</div>
-
 <script>
 (function(){
 "use strict";
@@ -318,13 +315,9 @@ const FILTERS = [
 ];
 const TRANSITIONS = [
   {id:'fade',name:'Hòa tan (Fade)'},
-  {id:'slide',name:'Trượt ngang (Slide)'},
+  {id:'slide',name:'Trượt (Slide)'},
   {id:'zoom',name:'Phóng to (Zoom)'},
-  {id:'wipe',name:'Quét (Wipe)'},
-  {id:'circle',name:'Vòng tròn (Circle)'},
-  {id:'blurfade',name:'Mờ chuyển (Blur Fade)'},
-  {id:'spin',name:'Xoay nhẹ (Spin)'},
-  {id:'pushup',name:'Đẩy dọc (Push Up)'}
+  {id:'wipe',name:'Quét (Wipe)'}
 ];
 const TEMPLATES = [
   {id:'elegant-gold',name:'Elegant Gold',filter:'warm',transition:'fade',font:"'Playfair Display',serif",accent:'#B8935A',bg:'#241d16',grad:['#3a2c19','#8f6c3a']},
@@ -573,11 +566,8 @@ function renderTransitionsPanel(){
   panelHTML(`
     <h3>Chuyển cảnh</h3>
     <p class="hint">Kiểu chuyển giữa khối đang chọn và khối kế tiếp. Không chọn khối nào = áp dụng mặc định cho khối mới.</p>
-    <button class="btn btn-gold" id="btnAITransQuick" style="width:100%;justify-content:center">🔀 AI tự động phối chuyển cảnh cho cả timeline</button>
-    <div class="divider"></div>
     <div id="transList" style="display:flex;flex-direction:column;gap:8px"></div>
   `);
-  $('#btnAITransQuick').onclick=aiAutoTransitions;
   const list=$('#transList');
   TRANSITIONS.forEach(tr=>{
     const active = isClipSel ? selRaw.transition===tr.id : state.defaultTransition===tr.id;
@@ -632,21 +622,15 @@ function renderAIPanel(){
     <h3>AI Tools</h3>
     <div class="ai-box">
       <strong style="font-size:13px">✨ Tự động dựng video cưới</strong>
-      <p class="hint" style="margin-top:6px">AI sẽ phân tích ảnh/video đã tải (màu sắc, thứ tự), tự sắp xếp timeline, thêm chuyển cảnh, hiệu ứng Ken Burns, tiêu đề và nhạc nền. Ảnh/video giữ nguyên màu gốc (không áp bộ lọc màu) — bạn có thể tự chọn bộ lọc màu riêng ở mục Bộ lọc nếu muốn.</p>
+      <p class="hint" style="margin-top:6px">AI sẽ phân tích ảnh/video đã tải (màu sắc, thứ tự), tự sắp xếp timeline, thêm chuyển cảnh, hiệu ứng Ken Burns, tiêu đề và nhạc nền.</p>
       <div class="field"><label>Tên cô dâu & chú rể</label><input type="text" id="aiNames" placeholder="Minh Anh & Quốc Bảo"></div>
       <div class="field"><label>Ngày cưới</label><input type="text" id="aiDate" placeholder="14.08.2026"></div>
       <div class="field"><label>Lời cảm ơn (cuối video)</label><input type="text" id="aiThanks" value="Cảm ơn đã đến chung vui cùng chúng tôi"></div>
       <button class="btn btn-gold" id="btnAI" style="width:100%;justify-content:center;margin-top:8px">🤖 Tạo video tự động</button>
     </div>
-    <div class="ai-box">
-      <strong style="font-size:13px">🔀 AI hiệu ứng chuyển cảnh</strong>
-      <p class="hint" style="margin-top:6px">AI so sánh tông màu & độ sáng giữa các ảnh/video liền kề trên timeline để chọn hiệu ứng chuyển cảnh phù hợp (mượt cho ảnh gần màu, ấn tượng cho ảnh khác biệt), không lặp lại hiệu ứng liên tiếp.</p>
-      <button class="btn btn-gold" id="btnAITrans" style="width:100%;justify-content:center;margin-top:4px">🔀 Tự động phối chuyển cảnh</button>
-    </div>
     <p class="small-note" id="aiStatus"></p>
   `);
   $('#btnAI').onclick=aiAutoCreate;
-  $('#btnAITrans').onclick=aiAutoTransitions;
 }
 
 /* --- BRAND/LOGO --- */
@@ -967,7 +951,7 @@ function drawFrame(t){
   drawOverlayGuides();
   updatePlayerUI();
 }
-function drawClipFull(clip,localT,alpha,extraFilter){
+function drawClipFull(clip,localT,alpha,mode){
   const el=getMediaEl(clip);
   if(clip.type==='video'){
     try{ if(Math.abs(el.currentTime-localT)>0.06) el.currentTime=clamp(localT,0,(el.duration||localT)); }catch(e){}
@@ -975,7 +959,7 @@ function drawClipFull(clip,localT,alpha,extraFilter){
   const W=canvas.width,H=canvas.height;
   ctx.save();
   ctx.globalAlpha=alpha;
-  ctx.filter = (FILTERS.find(f=>f.id===clip.filter)?.css || '') + (extraFilter?(' '+extraFilter):'');
+  ctx.filter = FILTERS.find(f=>f.id===clip.filter)?.css || '';
   let scale=1,panX=0,panY=0;
   if(clip.kenBurns && clip.type==='image'){
     const p = clamp(localT/clip.duration,0,1);
@@ -1018,32 +1002,12 @@ function drawTransition(clipA,tA,clipB,tB,p,type){
     ctx.translate((1-p)*W,0); drawClipFull(clipB,tB,1); ctx.restore();
   } else if(type==='zoom'){
     drawClipFull(clipA,tA,1-p);
-    ctx.save(); ctx.translate(W/2,H/2); ctx.scale(0.85+0.15*p,0.85+0.15*p); ctx.translate(-W/2,-H/2);
-    drawClipFull(clipB,tB,p); ctx.restore();
+    ctx.save(); ctx.globalAlpha=p; ctx.translate(W/2,H/2); ctx.scale(0.85+0.15*p,0.85+0.15*p); ctx.translate(-W/2,-H/2);
+    drawClipFull(clipB,tB,1); ctx.restore();
   } else if(type==='wipe'){
     drawClipFull(clipA,tA,1);
     ctx.save(); ctx.beginPath(); ctx.rect(0,0,W*p,H); ctx.clip();
     drawClipFull(clipB,tB,1); ctx.restore();
-  } else if(type==='circle'){
-    drawClipFull(clipA,tA,1);
-    const maxR = Math.hypot(W,H)/2;
-    ctx.save(); ctx.beginPath(); ctx.arc(W/2,H/2,Math.max(1,p*maxR),0,Math.PI*2); ctx.clip();
-    drawClipFull(clipB,tB,1); ctx.restore();
-  } else if(type==='blurfade'){
-    const blurAmt = Math.sin(p*Math.PI)*14;
-    const bf = blurAmt>0.4 ? ('blur('+blurAmt.toFixed(1)+'px)') : '';
-    drawClipFull(clipA,tA,1-p,bf);
-    drawClipFull(clipB,tB,p,bf);
-  } else if(type==='spin'){
-    ctx.save(); ctx.translate(W/2,H/2); ctx.rotate(-0.18*p); ctx.scale(1-0.15*p,1-0.15*p); ctx.translate(-W/2,-H/2);
-    drawClipFull(clipA,tA,1-p); ctx.restore();
-    ctx.save(); ctx.translate(W/2,H/2); ctx.rotate(0.18*(1-p)); ctx.scale(0.85+0.15*p,0.85+0.15*p); ctx.translate(-W/2,-H/2);
-    drawClipFull(clipB,tB,p); ctx.restore();
-  } else if(type==='pushup'){
-    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();
-    ctx.translate(0,-p*H); drawClipFull(clipA,tA,1); ctx.restore();
-    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.clip();
-    ctx.translate(0,(1-p)*H); drawClipFull(clipB,tB,1); ctx.restore();
   }
 }
 function drawTextOverlay(tx,localT){
@@ -1189,7 +1153,7 @@ function aiAutoCreate(){
   state.timeline.clips=[]; state.timeline.texts=[];
   const tpl = state.template ? TEMPLATES.find(t=>t.id===state.template) : TEMPLATES[0];
   state.template = tpl.id; state.background.color = tpl.bg;
-  const transitions=['fade','slide','zoom','blurfade','circle','spin'];
+  const transitions=['fade','slide','zoom'];
   let seq=[];
   if(videos[0]) seq.push(videos[0]);
   images.forEach((img,i)=>{ seq.push(img); if(videos[i+1]) seq.push(videos[i+1]); });
@@ -1198,7 +1162,7 @@ function aiAutoCreate(){
       id:uid(),kind:'clip',mediaId:m.id,type:m.kind,src:m.src,w:m.w,h:m.h,
       duration:m.kind==='video'?Math.min(m.duration||5,7):3.2,
       naturalDuration:m.kind==='video'?m.duration:null,
-      filter:'none', transition:transitions[i%transitions.length],
+      filter:tpl.filter, transition:transitions[i%transitions.length],
       kenBurns:m.kind==='image', kbDir:i%2===0?1:-1
     });
   });
@@ -1214,39 +1178,6 @@ function aiAutoCreate(){
   if(state.library.music.length && state.timeline.music.length===0){ addMusicToTimeline(state.library.music[0]); }
   renderTimeline(); drawFrame(0); seekTo(0);
   status.style.color='#3f8a5c'; status.textContent='✅ Đã tạo video tự động! Xem trước bên phải, có thể chỉnh sửa thêm.';
-}
-
-function getMediaById(id){
-  return state.library.images.find(m=>m.id===id) || state.library.videos.find(m=>m.id===id) || null;
-}
-/* AI tool: analyze color/brightness similarity between consecutive clips and assign a
-   varied, non-repeating transition effect for each pair — smoother transitions for
-   similar-looking images, punchier ones where the visual jump is bigger. */
-function aiAutoTransitions(){
-  const status = $('#aiStatus');
-  const clips = state.timeline.clips;
-  if(clips.length<2){
-    if(status){ status.style.color='#c0564f'; status.textContent='⚠️ Cần ít nhất 2 khối video/ảnh trên timeline.'; }
-    return;
-  }
-  const smooth=['fade','blurfade','slide','zoom'];
-  const punchy=['circle','wipe','spin','pushup'];
-  let last=null;
-  for(let i=0;i<clips.length-1;i++){
-    const m1=getMediaById(clips[i].mediaId), m2=getMediaById(clips[i+1].mediaId);
-    let diff=18; // default mid-range if we can't analyze (e.g. video clips)
-    if(m1 && m2 && m1.avgWarm!==undefined && m2.avgWarm!==undefined){
-      diff = Math.abs((m1.avgWarm||0)-(m2.avgWarm||0)) + Math.abs((m1.brightness||128)-(m2.brightness||128));
-    }
-    const pool = diff>34 ? punchy : smooth;
-    let choices = pool.filter(id=>id!==last);
-    if(choices.length===0) choices=pool;
-    const pick = choices[Math.floor(Math.random()*choices.length)];
-    clips[i].transition = pick;
-    last = pick;
-  }
-  recalcTimeline(); renderTimeline(); drawFrame(state.playhead); renderPanel();
-  if(status){ status.style.color='#3f8a5c'; status.textContent='✅ Đã phối hiệu ứng chuyển cảnh AI cho '+(clips.length-1)+' điểm chuyển trên timeline.'; }
 }
 
 /* ============================= ASPECT / VIEW CONTROLS ============================= */
@@ -1334,7 +1265,7 @@ function onExportStop(){
   const blob = new Blob(chunks, {type:'video/webm'});
   const url = URL.createObjectURL(blob);
   const a=document.createElement('a');
-  a.href=url; a.download='zit-network-'+state.aspect.replace(':','x')+'.webm';
+  a.href=url; a.download='wedding-video-'+state.aspect.replace(':','x')+'.webm';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),4000);
   $('#exportOverlay').classList.remove('show');
@@ -1346,7 +1277,7 @@ function onExportStop(){
 
 /* ============================= HELP ============================= */
 $('#btnHelp').onclick=()=>{
-  alert('ZIT-Network · Edit - Web - Studio Video\n\nHướng dẫn nhanh:\n\n1) Vào mục Media để tải ảnh/video/nhạc.\n2) Chọn một Mẫu có sẵn, hoặc dùng AI Tools để tự động dựng video.\n3) Kéo thả, cắt và sắp xếp các khối trên Timeline.\n4) Thêm chữ, hiệu ứng, sticker, logo studio.\n5) Trong mục Chuyển cảnh hoặc AI Tools, dùng "AI tự động phối chuyển cảnh" để AI tự chọn hiệu ứng chuyển cảnh phù hợp giữa các ảnh/video.\n6) Chọn tỷ lệ khung hình phù hợp (16:9 sân khấu, 9:16 story...).\n7) Nhấn "Xuất video" để tải file video về máy (định dạng WebM chất lượng cao, phát được trên hầu hết màn hình/LED/trình chiếu hiện đại).\n\nThực hiện: Đoàn Hữu Vinh · huuvinhit98@gmail.com');
+  alert('Hướng dẫn nhanh:\n\n1) Vào mục Media để tải ảnh/video/nhạc.\n2) Chọn một Mẫu có sẵn, hoặc dùng AI Tools để tự động dựng video.\n3) Kéo thả, cắt và sắp xếp các khối trên Timeline.\n4) Thêm chữ, hiệu ứng, sticker, logo studio.\n5) Chọn tỷ lệ khung hình phù hợp (16:9 sân khấu, 9:16 story...).\n6) Nhấn "Xuất video" để tải file video về máy (định dạng WebM chất lượng cao, phát được trên hầu hết màn hình/LED/trình chiếu hiện đại).');
 };
 
 /* ============================= INIT ============================= */
